@@ -1,0 +1,8 @@
+## Interface: 11508
+## Title: ElderCoin
+## Author: Siggi
+## Notes: Track and optimize your Lunar Festival Elder route.
+## Version: 1.0
+## SavedVariables: ElderCoinDB
+
+ElderCoin.lua
