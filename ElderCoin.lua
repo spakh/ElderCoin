@@ -80,6 +80,11 @@ Frame:SetScript("OnDragStop", Frame.StopMovingOrSizing)
 Frame.title = Frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 Frame.title:SetPoint("LEFT", Frame.TitleBg, "LEFT", 5, 0)
 Frame.title:SetText("ElderCoin Tracker")
+
+Frame.countText = Frame:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+Frame.countText:SetPoint("RIGHT", Frame.TitleBg, "RIGHT", -10, 0)
+Frame.countText:SetText("Completed: 0/50")
+
 table.insert(_G.UISpecialFrames, "ElderCoinFrame")
 
 -- 3. Header and Scroll Frame Setup
@@ -154,6 +159,7 @@ Frame.ScrollFrame:SetScrollChild(Frame.Content)
 function ElderCoin:RefreshList()
     if not self.Rows then self.Rows = {} end
     for _, row in ipairs(self.Rows) do row:Hide() end
+    local completedCount = 0
 
     for i, data in ipairs(self.Data) do
         local row = self.Rows[i]
@@ -180,6 +186,9 @@ function ElderCoin:RefreshList()
         end
 
         local isDone = C_QuestLog.IsQuestFlaggedCompleted(data.qID)
+        if isDone then
+            completedCount = completedCount + 1
+        end
         row.fields.seq:SetText(data.seq)
         row.fields.name:SetText(data.name)
         row.fields.zone:SetText(data.zone)
@@ -188,6 +197,9 @@ function ElderCoin:RefreshList()
         row.fields.status:SetText(isDone and "|cff00ff00Done|r" or "|cffff0000Open|r")
         row:Show()
     end
+
+    local color = (completedCount == 50) and "|cff00ff00" or "|cffffffff"
+    Frame.countText:SetText(string.format("Completed: %s%d/50|r", color, completedCount))
 end
 
 -- 5. Command and Initialization
