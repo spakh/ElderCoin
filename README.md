@@ -33,3 +33,5 @@ This version (v1.0.0) represents the **Minimum Viable Product**. It uses a fixed
 
 ## License
 MIT
+
+[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/qbrt)
