@@ -90,8 +90,11 @@ table.insert(_G.UISpecialFrames, "ElderCoinFrame")
 -- 3. Header and Scroll Frame Setup
 local currentSort = { col = "seq", reverse = false }
 
-function ElderCoin:SortData(columnKey)
-    if currentSort.col == columnKey then
+function ElderCoin:SortData(columnKey, forceAscending)
+    if forceAscending then
+        currentSort.col = columnKey
+        currentSort.reverse = false
+    elseif currentSort.col == columnKey then
         currentSort.reverse = not currentSort.reverse
     else
         currentSort.col = columnKey
@@ -99,7 +102,6 @@ function ElderCoin:SortData(columnKey)
     end
 
     table.sort(self.Data, function(a, b)
-        -- Safety Check: If either side is nil, don't attempt to sort
         if not a or not b then return false end
 
         local valA, valB
@@ -111,7 +113,6 @@ function ElderCoin:SortData(columnKey)
             valB = b[columnKey]
         end
 
-        -- Secondary Safety: Handle missing values in the data table
         if valA == nil then return false end
         if valB == nil then return true end
 
@@ -134,7 +135,7 @@ local function CreateHeader(text, width, xOffset, key)
     h:SetSize(width, 22)
     -- Hard Anchor to Frame to avoid drift to 0,0
     h:SetPoint("TOPLEFT", Frame, "TOPLEFT", 15 + xOffset, -35)
-    h:SetScript("OnClick", function() ElderCoin:SortData(key) end)
+    h:SetScript("OnClick", function() ElderCoin:SortData(key, false) end)
 end
 
 CreateHeader("Seq", 40, 0, "seq")
@@ -222,7 +223,7 @@ EventFrame:RegisterEvent("QUEST_TURNED_IN") -- Fires when you get a coin
 EventFrame:SetScript("OnEvent", function(self, event, ...)
     if event == "PLAYER_ENTERING_WORLD" then
         print("|cff00ff00ElderCoin:|r Ready. Type /ec to begin.")
-        ElderCoin:SortData("seq") -- Ensure optimal path on load
+        ElderCoin:SortData("seq", true) -- force Ascending order on load
     elseif event == "QUEST_TURNED_IN" then
         -- If the UI is open, refresh it immediately to show the new "Done" status
         if ElderCoinFrame:IsShown() then
