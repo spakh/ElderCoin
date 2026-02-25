@@ -1,6 +1,6 @@
 # ElderCoin
 
-**ElderCoin** is a lightweight, minimalist tracker for the Lunar Festival in **World of Warcraft Classic Era**. 
+**ElderCoin** (/ec) is a lightweight, minimalist tracker for the Lunar Festival in **World of Warcraft Classic Era**. 
 
 The addon is designed specifically to track which of the 50 Elders your character has already visited to obtain a **Coin of Ancestry** and which ones remain. It provides a simple, hard-coded sequence to assist in navigating the world.
 
