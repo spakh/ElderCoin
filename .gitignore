@@ -1,0 +1,27 @@
+# World of Warcraft Temporary Files
+*.bak
+*.old
+*.tmp
+
+# MacOS System Files
+.DS_Store
+Icon?
+
+# Windows System Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Common IDE/Editor Folders
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Addon Manager / Local Build artifacts
+release/
+*.zip
+
+# Optional: If you use a local test script or private notes
+notes.md
+todo.md
