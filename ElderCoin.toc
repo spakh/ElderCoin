@@ -3,6 +3,7 @@
 ## Notes: Track and optimize your Lunar Festival Elder route to gather Coins of Ancestry (Classic Era).
 ## Author: Siggi
 ## Version: 1.0.0
+## X-License: MIT
 ## SavedVariables: ElderCoinDB
 
 ElderCoin.lua

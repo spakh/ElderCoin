@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 ---@diagnostic disable: undefined-global
 local _G = _G or getfenv()
 
