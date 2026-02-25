@@ -57,7 +57,7 @@ ElderCoin.Data = {
     {seq=28, name="Snowcrown",     zone="EPL",                loc="Light's Hope Chapel", coords="81, 60",   qID=8650},
     {seq=38, name="Dawnstrider",   zone="Burning Steppes",    loc="Flame Crest",         coords="64, 24",   qID=8683},
 
-    -- CAPITALS / FINISHERS
+    -- DUNGEONS
     {seq=42, name="Starsong",      zone="Sunken Temple",      loc="Entrance Circle",      coords="Dungeon", qID=8713},
     {seq=37, name="Stonefort",     zone="LBRS",               loc="Hordemar City",        coords="Dungeon", qID=8644},
     {seq=16, name="Splitrock",     zone="Maraudon",           loc="Rotgrip Area",         coords="Dungeon", qID=8635},
