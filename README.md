@@ -29,7 +29,7 @@ Because Quest IDs for seasonal events can shift, ElderCoin includes a built-in *
 If you find an ID that differs from the current list, you can manually update the `qID` in the `ElderCoin.Data` table within `ElderCoin.lua`.
 
 ## Project Status (MVP)
-This version (v1.0.0) represents the **Minimum Viable Product**. It uses a fixed data table verified for the 2026 season. There are no plans to expand this into a dynamic routing or multi-event addon; it is purpose-built for the 50-Elder circuit.
+This release represents the **Minimum Viable Product**. It uses a fixed data table verified for the 2026 season. There are no plans to expand this into a dynamic routing or multi-event addon; it is purpose-built for the 50-Elder circuit.
 
 ## License
 MIT

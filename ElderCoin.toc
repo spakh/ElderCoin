@@ -1,8 +1,8 @@
-## Interface: 11508
+## Interface: 11509
 ## Title: ElderCoin
 ## Notes: Track and optimize your Lunar Festival Elder route to gather Coins of Ancestry (Classic Era).
 ## Author: Qbrt
-## Version: 1.0.0
+## Version: 1.0.1
 ## X-License: MIT
 ## SavedVariables: ElderCoinDB
 
